@@ -1,0 +1,59 @@
+@charset "UTF-8";
+
+body {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+a{
+    text-decoration: none;
+    color:  rgb(236, 9, 142);
+}
+
+.button {
+    --main-color: rgb(213, 46, 149);
+    --main-bg-color: rgba(233, 12, 159, 0.36);
+    --pattern-color: rgba(213, 46, 163, 0.073);
+
+    filter: hue-rotate(0deg);
+
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+    background: radial-gradient(circle,
+            var(--main-bg-color) 0%,
+            rgba(238, 2, 159, 0) 95%),
+        linear-gradient(var(--pattern-color) 1px, transparent 1px),
+        linear-gradient(to right, var(--pattern-color) 1px, transparent 1px);
+    background-size:
+        cover,
+        15px 15px,
+        15px 15px;
+    background-position:
+        center center,
+        center center,
+        center center;
+    border-image: radial-gradient(circle,
+            var(--main-color) 0%,
+            rgba(255, 5, 213, 0) 100%) 1;
+    border-width: 1px 0 1px 0;
+    color: var(--main-color);
+    padding: 1rem 3rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+    transition: background-size 0.2s ease-in-out;
+}
+
+.button:hover {
+    background-size:
+        cover,
+        10px 10px,
+        10px 10px;
+}
+
+.button:active {
+    filter: hue-rotate(250deg);
+}

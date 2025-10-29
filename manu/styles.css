@@ -1,0 +1,280 @@
+@charset "UTF-8";
+
+body {
+    background-color: black;
+    color: #e6ffe9;
+}
+footer{
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    margin-bottom: 1rem;
+}
+
+H2,
+h3 {
+    text-align: center;
+}
+
+audio {
+    width: 300px;
+    height: 40px;
+    border-radius: 30px;
+    background: rgb(0, 0, 0);
+    border: 3px solid rgb(245, 0, 102);
+}
+
+/* Personalização dos controles do áudio */
+audio::-webkit-media-controls-panel {
+    background: rgb(0, 0, 0);
+}
+
+audio::-webkit-media-controls-play-button {
+    background-color: rgb(245, 0, 102);
+    border-radius: 50%;
+}
+
+audio::-webkit-media-controls-timeline {
+    background-color: rgba(245, 0, 102, 0.74);
+    border-radius: 25px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display {
+    color: #e6ffe9;
+}
+
+/* Responsividade para o áudio */
+@media (max-width: 480px) {
+    audio {
+        width: 250px;
+    }
+}
+.carousel-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 1.6rem auto;
+    padding: 0 12px;
+}
+
+.carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+    width: 100%;
+    max-width: 900px;
+    height: 620px; 
+    margin: 0 auto;
+    background: rgba(0,0,0,0.15);
+}
+
+.carousel-track {
+    display: flex;
+    flex-direction: row; 
+    transition: transform 0.6s cubic-bezier(.22,.9,.37,1);
+    will-change: transform;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centraliza a imagem dentro do slide */
+    padding: 0.5rem; /* evita corte nas bordas */
+    box-sizing: border-box;
+}
+
+    .carousel-slide img {
+        max-width: 90%;    /* deixa margem lateral */
+        max-height: 100%;  /* ocupa a altura disponível sem cortar */
+        width: auto;
+        height: auto;
+        object-fit: contain; /* mostra a imagem inteira */
+    }
+
+/* dots */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(245, 0, 102, 0.28);
+    cursor: pointer;
+    transition: transform .2s, background-color .2s;
+}
+
+.dot.active{
+    background: rgb(245, 0, 102);
+    transform: scale(1.15);
+}
+
+/* ...existing code... */
+
+/* --- trecho do carrossel (substitua o existente por este) --- */
+.carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+    width: 100%;
+    max-width: 900px;
+    height: 620px; /* altura desktop */
+    margin: 0 auto;
+    background: rgba(0,0,0,0.15);
+}
+
+.carousel-track {
+    display: flex;
+    flex-direction: row;
+    transition: transform 0.6s cubic-bezier(.22,.9,.37,1);
+    will-change: transform;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centraliza a imagem dentro do slide */
+    padding: 0.5rem;
+    box-sizing: border-box;
+}
+
+/* garante que a imagem fique inteira, centralizada e não seja cortada */
+.carousel-slide img {
+    display: block;
+    margin: 0 auto;
+    width: auto;
+    max-width: 85%;      /* largura reduzida */
+    max-height: 100%;    /* respeita a altura do slide */
+    object-fit: contain; /* mostra a imagem inteira sem cortes */
+    object-position: center;
+    border-radius: 8px;
+}
+
+/* dots */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+/* --- ajuste apenas da altura no mobile (mantendo horizontal) --- */
+@media (max-width: 480px) {
+    .carousel {
+        height: 370px; /* aumentei a altura para evitar corte no mobile */
+    }
+
+    .carousel-slide {
+        padding: 0.6rem;
+    }
+
+    .carousel-slide img {
+        max-width: 92%;                 /* ainda mantém margem lateral */
+        max-height: calc(100% - 12px);  /* evita tocar nas bordas do slide */
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+
+/* contador */
+#contador-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* bloco principal do contador */
+#contador {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: rgba(245, 0, 102, 0.274);
+    padding: 1.2rem 1.6rem;
+    border-radius: 12px;
+    border: 1px solid rgb(245, 0, 102);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* dias em destaque */
+#contador .dias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 160px;
+    padding: 0.6rem 1rem;
+    background: linear-gradient(135deg, rgba(245, 0, 102, 0.226), rgba(0, 0, 0, 0.08));
+    border-radius: 8px;
+    border: 1px solid rgb(245, 0, 102);
+}
+
+#contador .dias .value {
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    font-weight: 800;
+    font-size: 3rem;
+    color: rgb(245, 0, 102);
+    line-height: 1;
+}
+
+#contador .dias .label {
+    font-size: 0.85rem;
+    color: rgba(230, 255, 233, 0.9);
+    margin-top: 0.2rem;
+    letter-spacing: 0.08rem;
+}
+
+/* parte menor com anos/meses/dias e hora */
+#contador .info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+#contador .info .ymd {
+    font-size: 1rem;
+    color: rgba(230, 255, 233, 0.95);
+}
+
+#contador .info .time {
+    font-family: "Courier New", monospace;
+    font-size: 1.6rem;
+    color: rgb(245, 0, 102);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+}
+
+/* responsividade */
+@media (max-width: 480px) {
+    #contador {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #contador .dias .value {
+        font-size: 2.2rem;
+    }
+}
