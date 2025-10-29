@@ -1,1 +1,1 @@
-# Declara-o
+# Declaração
